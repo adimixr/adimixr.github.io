@@ -1,0 +1,116 @@
+{
+  "snapshotDate": "2027-01-01",
+  "projects": [
+    {
+      "id": "ghostchat",
+      "title": "GhostChat",
+      "categories": ["systems"],
+      "tagline": "Private terminal chat with no servers and no accounts.",
+      "summary": "Peers find each other through a public DHT, prove they know the room key, then talk directly over QUIC. On the same Wi-Fi it keeps working with no internet at all. History lives in memory and is gone on exit.",
+      "stack": ["Go", "libp2p", "QUIC", "Cryptography"],
+      "status": "Released",
+      "repo": "ghostchat",
+      "snapshot": { "pushed": "2026-12-28T13:52:05Z", "stars": 0, "languages": { "Go": 147552 }, "release": "v0.2.0" },
+      "steps": [
+        { "name": "Passphrase", "title": "One passphrase becomes every key", "detail": "Argon2id (64 MiB, 3 passes) stretches the passphrase, and HKDF splits the result into separate keys for messages, LAN beacons and discovery." },
+        { "name": "Discover", "title": "Find peers without naming the room", "detail": "Members announce themselves on the IPFS DHT under a one-way hash of the room key. On a local network, encrypted UDP beacons do the same job offline." },
+        { "name": "Connect", "title": "Direct first, relay as the fallback", "detail": "libp2p dials over QUIC or TCP and tries port mapping and hole punching. If that fails, a circuit relay carries the traffic without being able to read it." },
+        { "name": "Prove", "title": "The dialer speaks first", "detail": "The opening frame is sealed with the room key and bound to both peer identities, so it can't be replayed. The listener stays silent until it checks out." },
+        { "name": "Deliver", "title": "Signed, sealed, and synced later", "detail": "Each message is signed with Ed25519 and encrypted with ChaCha20-Poly1305. New sessions swap recent message IDs, so anything missed while offline is filled in." }
+      ]
+    },
+    {
+      "id": "poshanscan",
+      "title": "PoshanScan",
+      "categories": ["ai-ml"],
+      "tagline": "Offline-first screening for child anemia risk and malnutrition.",
+      "summary": "A screening aid designed for rural health workers on budget phones. A printed colour card corrects for bad lighting before a tiny on-device model reads pallor. The ML pipeline and sync API are built. The model is a baseline trained on synthetic data, and the mobile app comes next.",
+      "stack": ["Python", "TensorFlow Lite", "OpenCV", "scikit-learn", "FastAPI"],
+      "status": "In development",
+      "repo": null,
+      "steps": [
+        { "name": "Card", "title": "A printed card as the reference", "detail": "Four ArUco markers locate the card and give the perspective. Colour patches with known CIELAB values show how far the lighting has shifted." },
+        { "name": "Calibrate", "title": "Undo the lighting", "detail": "An affine fit in CIELAB space maps the measured patches back to their true values. Each capture gets a quality score, so poor photos can be turned away." },
+        { "name": "Classify", "title": "A 6 KB model", "detail": "Twelve colour features feed a small dense network exported to TensorFlow Lite. It outputs one of four risk tiers. Its training data is synthetic, so clinical data is the next requirement." },
+        { "name": "Growth", "title": "WHO growth standards in code", "detail": "Weight, height and age become z-scores using the WHO LMS method. Arm circumference and edema feed the same fixed triage rules." },
+        { "name": "Sync", "title": "Safe to send twice", "detail": "Records carry IDs created on the device. The FastAPI endpoint ignores duplicates, so a phone with a poor signal can simply retry." }
+      ]
+    },
+    {
+      "id": "krishivani",
+      "title": "KrishiVani",
+      "categories": ["full-stack"],
+      "tagline": "Plot-level climate advisories from satellites, with no farm hardware.",
+      "summary": "Built for farmer producer organisations in Odisha. Satellite and weather data run through an agronomy rule engine, and a person approves every message before it goes out. The software is ready for a pilot; the advice still needs agronomist sign-off.",
+      "stack": ["Python", "FastAPI", "PostGIS", "Next.js", "TypeScript", "Docker"],
+      "status": "Pre-pilot, private repo",
+      "repo": null,
+      "steps": [
+        { "name": "Observe", "title": "Three satellite sources and a forecast", "detail": "Sentinel-2 and Landsat supply crop health. Sentinel-1 radar sees through monsoon cloud. Open-Meteo adds the weather." },
+        { "name": "Check age", "title": "Old pictures don't count", "detail": "Optical readings expire after 10 days and radar after 14. An expired reading counts as missing, so a rule stays quiet instead of guessing." },
+        { "name": "Evaluate", "title": "Rules, not generated text", "detail": "A whitelisted rule language combines crop stage, vegetation index, radar and rain. Doses and wording come only from the reviewed rules table." },
+        { "name": "Approve", "title": "People hold the gates", "detail": "An agronomist signs off each rule and a native speaker signs off each translation. Changing a dose or a sentence cancels its approval." },
+        { "name": "Send", "title": "An outbox with expiry dates", "detail": "A coordinator releases each village message as text and voice. Advice that has gone stale closes itself." }
+      ]
+    },
+    {
+      "id": "lite-shell",
+      "title": "lite-shell",
+      "categories": ["systems"],
+      "tagline": "Live wallpaper, glass taskbar and media notch in under 1 MB.",
+      "summary": "A Windows 11 customizer written in Rust against the raw Windows APIs. It needs no admin rights, makes no network calls, and pauses itself whenever a window covers the desktop.",
+      "stack": ["Rust", "Direct3D 11", "HLSL", "Win32"],
+      "status": "Source available",
+      "repo": "lite-shell",
+      "snapshot": { "pushed": "2026-12-28T13:39:58Z", "stars": 0, "languages": { "Rust": 365067, "HLSL": 3919, "PowerShell": 1588 } },
+      "steps": [
+        { "name": "Decode", "title": "Frames stay on the GPU", "detail": "Media Foundation decodes video straight into Direct3D 11 surfaces, so frames never pass through main memory." },
+        { "name": "Place", "title": "A window beneath the icons", "detail": "The wallpaper is a layered child of Progman, just below the desktop icons. It is rebuilt when Explorer restarts, and playback carries on." },
+        { "name": "Blur", "title": "Glass painted into the wallpaper", "detail": "Apps can't read what is behind other windows. So the glass is drawn into the wallpaper itself with a dual Kawase blur, refraction and a bright rim." },
+        { "name": "Taskbar", "title": "A small DLL inside Explorer", "detail": "Loaded through XAML Diagnostics, it changes the opacity of two background shapes, and restores them on exit or crash." },
+        { "name": "Notch", "title": "Two windows acting as one", "detail": "One draws and lets clicks through. The other is almost invisible and catches them. Together they never cover a window's close button." }
+      ]
+    },
+    {
+      "id": "native-sso",
+      "title": "eSignet Native SSO",
+      "categories": ["systems"],
+      "tagline": "Sign in once, and trusted sibling apps follow.",
+      "summary": "An OpenID Connect Native SSO implementation for MOSIP's eSignet Go, built for the MOSIP Decode 2026 challenge. It covers the Go backend changes and two Android demo apps. It is a source-level implementation, and the full live flow is still to be verified.",
+      "stack": ["Go", "Java", "OpenID Connect", "Android Keystore"],
+      "status": "Hackathon build",
+      "repo": "esignet-native-sso",
+      "snapshot": { "pushed": "2026-11-02T17:07:53Z", "stars": 0, "languages": { "Go": 463908, "Java": 23006, "Swift": 2311 } },
+      "steps": [
+        { "name": "Sign in", "title": "The super app logs in once", "detail": "A normal browser login asks for the device_sso scope. The server returns an access token, an ID token and a device secret." },
+        { "name": "Bind", "title": "Three links hold the tokens together", "detail": "A hash of the device secret and a session ID sit inside the ID token. The secret itself is tied to the app's DPoP key." },
+        { "name": "Store", "title": "Keys stay in the Android Keystore", "detail": "Tokens are encrypted with AES-GCM under a Keystore key. The bridge between the apps only opens to an app signed with the same certificate." },
+        { "name": "Exchange", "title": "The child app trades for its own token", "detail": "It presents the ID token and device secret through OAuth 2.0 Token Exchange. No second login page appears." },
+        { "name": "Verify", "title": "Every link is checked again", "detail": "The server compares the hash, session, client and key. It never grants more than the original sign-in allowed." }
+      ]
+    },
+    {
+      "id": "video-pipeline",
+      "title": "AI Video Pipeline",
+      "categories": ["ai-ml"],
+      "tagline": "Scripts and 3D models in, finished vertical ads out.",
+      "summary": "An eleven-stage pipeline that turns a brand folder into a lip-synced, captioned video. AI agents can run it through an MCP server, but only a person can approve the results. Built first for Kavisafe Foods.",
+      "stack": ["Python", "Blender", "FFmpeg", "MCP", "Gemini API"],
+      "status": "Working, private repo",
+      "repo": null,
+      "steps": [
+        { "name": "Check", "title": "Bad input stops early", "detail": "Settings, files and 3D models are checked before anything slow begins." },
+        { "name": "Voice", "title": "Recordings set the timing", "detail": "Approved takes are reused and never overwritten. They decide the length of the ad, the captions and the lip-sync." },
+        { "name": "Stills", "title": "A person looks first", "detail": "Preview frames wait for approval. If anything the approval was based on changes, the approval lapses." },
+        { "name": "Render", "title": "Interrupted is not lost", "detail": "Blender renders frame by frame. Finished frames are kept, so a stopped render picks up where it left off." },
+        { "name": "Release", "title": "Measured, then signed off", "detail": "FFmpeg assembles the video and the result is measured against the delivery format. Claims and licences wait for a human signature." }
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "AI/ML & data", "items": ["Python", "TensorFlow Lite", "scikit-learn", "OpenCV", "MCP", "Gemini API"] },
+    { "group": "Languages & backend", "items": ["Go", "Rust", "Java", "TypeScript", "FastAPI", "PostGIS", "OpenID Connect", "libp2p", "QUIC", "Cryptography"] },
+    { "group": "Frontend & mobile", "items": ["Next.js", "Android Keystore", "Direct3D 11", "HLSL", "Win32"] },
+    { "group": "Cloud & tooling", "items": ["Docker", "Blender", "FFmpeg"] }
+  ]
+}

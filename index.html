@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Kumar, AI/ML engineer and full-stack builder</title>
+<meta name="description" content="Aditya Kumar builds edge ML, peer-to-peer systems and full-stack products. Step through how each project works.">
+<meta name="theme-color" content="#17141f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://adimixr.github.io/">
+<meta property="og:title" content="Aditya Kumar, AI/ML engineer and full-stack builder">
+<meta property="og:description" content="Edge ML, peer-to-peer systems and full-stack products, explained step by step.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adimixr.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317141f'/%3E%3Cpath d='M8 23V12a8 8 0 0 1 16 0v11' fill='none' stroke='%23f3b33e' stroke-width='3'/%3E%3Ccircle cx='8' cy='23' r='3.5' fill='%23f3b33e'/%3E%3Ccircle cx='24' cy='23' r='3.5' fill='%23f3b33e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="bar">
+  <a class="brand" href="#top">Aditya Kumar</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#skills">Skills</a>
+    <button type="button" id="open-palette" class="key-button">Search <kbd id="palette-key">Ctrl K</kbd></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="pitch">
+      <h1>Aditya Kumar</h1>
+      <p class="role"><span class="sr">AI/ML engineer and full-stack builder</span><span id="role" aria-hidden="true">AI/ML engineer</span></p>
+      <p class="lead">I build software for hard places: phones with no signal, fields under cloud, networks with no server. I study computer science (AI and ML) at KIIT University and I'm aiming for Google Summer of Code 2027.</p>
+      <p class="actions">
+        <a class="button primary" href="#work">See projects</a>
+        <a class="button" href="https://github.com/adimixr">GitHub</a>
+        <a class="button" data-linkedin hidden href="#">LinkedIn</a>
+        <a class="button" href="mailto:adityakumarpers@gmail.com">Email</a>
+      </p>
+    </div>
+    <div class="trace" id="trace" aria-label="How a project works, step by step" role="group"></div>
+  </section>
+
+  <section id="work" tabindex="-1">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <p id="live" class="live" role="status"></p>
+    </div>
+    <div class="controls">
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by type"></div>
+      <label class="search"><span class="sr">Search projects</span><input id="search" type="search" placeholder="Search by name or tech" autocomplete="off"></label>
+    </div>
+    <p id="count" class="sr" role="status"></p>
+    <div class="grid" id="grid"></div>
+    <p id="empty" class="empty" hidden>No project matches that. <button type="button" id="reset" class="link">Show all projects</button></p>
+    <noscript><p>This page needs JavaScript to list projects. They are also on <a href="https://github.com/adimixr">GitHub</a>.</p></noscript>
+  </section>
+
+  <section id="skills" tabindex="-1">
+    <div class="section-head"><h2>Skills</h2><p class="hint">Every skill here is used in a project above. Pick one to see where.</p></div>
+    <div class="skills" id="skill-groups"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Aditya Kumar</p>
+  <p><a href="https://github.com/adimixr">GitHub</a> <a data-linkedin hidden href="#">LinkedIn</a> <a href="mailto:adityakumarpers@gmail.com">adityakumarpers@gmail.com</a></p>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+<dialog id="palette" aria-label="Search the site">
+  <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Go to" placeholder="Go to a project, filter or link" autocomplete="off">
+  <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+</dialog>
+</body>
+</html>
