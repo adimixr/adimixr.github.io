@@ -1,5 +1,5 @@
 const USER = "adimixr";
-const LINKEDIN = ""; // full profile URL; the LinkedIn links stay hidden while this is empty
+const LINKEDIN = "https://www.linkedin.com/in/aditya-kumar-034886381/"; // full profile URL; the LinkedIn links stay hidden while this is empty
 const FILTERS = [["all", "All"], ["ai-ml", "AI/ML"], ["systems", "Systems"], ["full-stack", "Full-Stack"]];
 const ROLES = ["AI/ML engineer", "Full-stack builder", "Systems programmer", "Aiming for GSoC 2027"];
 const CACHE = "github-live-v1";

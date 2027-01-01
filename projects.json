@@ -72,6 +72,23 @@
       ]
     },
     {
+      "id": "orbit-home",
+      "title": "Orbit Home",
+      "categories": ["full-stack"],
+      "tagline": "A 3D desktop home screen that moves to your music.",
+      "summary": "A globe wrapped in moving type sits behind your windows, with your apps in orbit around it. It shows what's playing with synced lyrics, live system stats and world clocks. Built with Electron, React and Three.js.",
+      "stack": ["TypeScript", "React", "Three.js", "Electron"],
+      "status": "Working, private repo",
+      "repo": null,
+      "steps": [
+        { "name": "Sink", "title": "A window that stays at the back", "detail": "One small helper process calls the Win32 API to keep the window at the bottom of the stack. Reusing that process avoids about half a second of start-up each time." },
+        { "name": "Listen", "title": "Any player, one source", "detail": "Windows already knows what is playing in browsers and music apps. Orbit Home reads that through the system media controls and can play, pause or skip." },
+        { "name": "Lyrics", "title": "Messy titles, matched songs", "detail": "Video-style titles are cleaned first, then looked up in the open LRCLIB database: an exact match, then a looser search. Timed lines scroll behind the globe." },
+        { "name": "Beat", "title": "Sound becomes movement", "detail": "The PC's audio output is split into frequency bands on the device. A beat is a jump in bass well above its recent average. Nothing is recorded." },
+        { "name": "Draw", "title": "Type and sunlight in one shader", "detail": "A custom shader wraps the words around the globe and adds a day and night line, placed from the real position of the sun." }
+      ]
+    },
+    {
       "id": "native-sso",
       "title": "eSignet Native SSO",
       "categories": ["systems"],
@@ -110,7 +127,7 @@
   "skills": [
     { "group": "AI/ML & data", "items": ["Python", "TensorFlow Lite", "scikit-learn", "OpenCV", "MCP", "Gemini API"] },
     { "group": "Languages & backend", "items": ["Go", "Rust", "Java", "TypeScript", "FastAPI", "PostGIS", "OpenID Connect", "libp2p", "QUIC", "Cryptography"] },
-    { "group": "Frontend & mobile", "items": ["Next.js", "Android Keystore", "Direct3D 11", "HLSL", "Win32"] },
+    { "group": "Frontend & mobile", "items": ["React", "Next.js", "Three.js", "Electron", "Android Keystore", "Direct3D 11", "HLSL", "Win32"] },
     { "group": "Cloud & tooling", "items": ["Docker", "Blender", "FFmpeg"] }
   ]
 }
