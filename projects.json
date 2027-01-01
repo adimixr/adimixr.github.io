@@ -27,7 +27,8 @@
       "summary": "A screening aid designed for rural health workers on budget phones. A printed colour card corrects for bad lighting before a tiny on-device model reads pallor. The ML pipeline and sync API are built. The model is a baseline trained on synthetic data, and the mobile app comes next.",
       "stack": ["Python", "TensorFlow Lite", "OpenCV", "scikit-learn", "FastAPI"],
       "status": "In development",
-      "repo": null,
+      "repo": "PoshanScan",
+      "snapshot": { "pushed": "2027-01-01T15:51:29Z", "stars": 0, "languages": { "Python": 121832 }, "release": null },
       "steps": [
         { "name": "Card", "title": "A printed card as the reference", "detail": "Four ArUco markers locate the card and give the perspective. Colour patches with known CIELAB values show how far the lighting has shifted." },
         { "name": "Calibrate", "title": "Undo the lighting", "detail": "Each colour channel gets its own correction, fitted to the card's patches, to undo the light and the camera's processing. Each capture gets a quality score, so poor photos can be turned away." },
