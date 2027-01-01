@@ -30,7 +30,7 @@
       "repo": null,
       "steps": [
         { "name": "Card", "title": "A printed card as the reference", "detail": "Four ArUco markers locate the card and give the perspective. Colour patches with known CIELAB values show how far the lighting has shifted." },
-        { "name": "Calibrate", "title": "Undo the lighting", "detail": "An affine fit in CIELAB space maps the measured patches back to their true values. Each capture gets a quality score, so poor photos can be turned away." },
+        { "name": "Calibrate", "title": "Undo the lighting", "detail": "Each colour channel gets its own correction, fitted to the card's patches, to undo the light and the camera's processing. Each capture gets a quality score, so poor photos can be turned away." },
         { "name": "Classify", "title": "A 6 KB model", "detail": "Twelve colour features feed a small dense network exported to TensorFlow Lite. It outputs one of four risk tiers. Its training data is synthetic, so clinical data is the next requirement." },
         { "name": "Growth", "title": "WHO growth standards in code", "detail": "Weight, height and age become z-scores using the WHO LMS method. Arm circumference and edema feed the same fixed triage rules." },
         { "name": "Sync", "title": "Safe to send twice", "detail": "Records carry IDs created on the device. The FastAPI endpoint ignores duplicates, so a phone with a poor signal can simply retry." }
